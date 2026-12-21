@@ -1,3 +1,5 @@
+<p align="center"><img src="icons/icon-512.png" width="160" alt="Ícone do Pingue-Pongue Supremo"></p>
+
 # Pingue-Pongue Supremo 🏓
 
 Jogo de pingue-pongue (tênis de mesa) em 3D, feito em HTML + JavaScript puro, sem dependências.
@@ -9,6 +11,9 @@ Funciona no navegador do computador e do celular, e pode ser **instalado como ap
 - **Especiais**: Super Efeito (3 pontos seguidos), Zigue-zague Tonto → Golpe Supremo, Bola Fantasma, Muralha, Deixadinha, Cortada, Contra-golpe, Saque Bomba, Fervor.
 - **7 campeonatos** com Quartas, Semifinal e Final, troféus e prêmios.
 - **Torcida** animada com som.
+- **Mesa com luzes de LED** que mudam de cor no ponto, no Super Efeito, no Golpe Supremo e no rali em chamas.
+- **Física realista**: resistência do ar, efeito Magnus, quique com efeito, rastros, swing da raquete com rastro e bola girando.
+- Funciona em **qualquer tela** (celular em pé, deitado, tablet e PC), respeitando o entalhe/notch.
 - **Loja**: 55 raquetes, 12 rastros (deixam a bola mais rápida), 15 chapéus, 13 roupas e 13 olhos.
 
 ## Jogar online (GitHub Pages)
