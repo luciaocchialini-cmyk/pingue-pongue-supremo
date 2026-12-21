@@ -32,17 +32,17 @@ python3 -m http.server 8000
 # abra http://localhost:8000
 ```
 
-## Controles
-| Ação | Mouse / toque | Teclado |
+## Controles (sem botões!)
+| Ação | Celular / tablet | Computador |
 |---|---|---|
-| Mover raquete | mover o mouse / dedo | — |
-| Efeito | arrastar na hora da batida | segurar W / S / A / D |
-| Sacar | segurar e soltar | — |
-| Super Efeito | botão | Espaço |
-| Golpe Supremo | botão | G |
-| Bola Fantasma | botão | F |
-| Muralha | botão | E |
-| Deixadinha | botão | Q |
-| Pausa | botão | P / Esc |
+| Mover a raquete (lados, frente e trás) | arrastar o dedo | mover o mouse |
+| Efeito para a **direita** | mexer com **1 dedo** | mover o mouse |
+| Efeito para a **esquerda** | mexer com **2 dedos** | segurar Shift ou botão direito |
+| Topspin / corte | para cima / para baixo na batida | igual |
+| **SNAKE** (super efeito) | girar a raquete **3 vezes** e bater | girar o mouse 3 vezes |
+| Sacar | segurar e soltar | segurar e soltar o clique |
+| Pausa | botão ⏸ | P / Esc |
+
+Golpe Supremo, Bola Fantasma e Muralha agora são automáticos.
 
 O progresso (moedas, itens, troféus) fica salvo no navegador.
