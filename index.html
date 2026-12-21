@@ -16,7 +16,7 @@
 :root{color-scheme:dark;--bg:#070b1f;--ink:#f4f6ff;--acc:#ff6a1a;--yel:#ffd23f;--cy:#2ff3ff;--mg:#ff3df0;--pan:#0f1738;--line:#2c3f86;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
-canvas#cv{position:fixed;inset:0;touch-action:none;display:block}
+canvas#cv{position:fixed;left:0;top:0;width:100vw;height:100vh;width:100dvw;height:100dvh;touch-action:none;display:block}
 #safe{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:var(--st) var(--sr) var(--sb) var(--sl)}
 button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:46px;padding:9px 18px;font-weight:900;color:#2a1800;background:linear-gradient(180deg,#fff2a0,#ffc61f 55%,#ffa800);box-shadow:0 5px 0 #a86400,0 10px 20px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .08s,box-shadow .08s,filter .15s;position:relative;touch-action:manipulation}
 button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-2px)}
@@ -178,7 +178,7 @@ const cv=$('#cv'),g=cv.getContext('2d');
 let W=800,H=600;
 const CAM={x:0,y:-2.75,z:.82,a:.33,f:600,cx:0,cy:0,c:1,s:0};
 let crowd=[];
-function resize(){const D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);g.setTransform(D,0,0,D,0,0);readSafe();frame();buildCrowd()}
+function resize(){const D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(D,0,0,D,0,0);readSafe();frame();buildCrowd()}
 const SAFE={t:0,b:0,l:0,r:0};
 function readSafe(){try{const cs=getComputedStyle($('#safe'));SAFE.t=parseFloat(cs.paddingTop)||0;SAFE.b=parseFloat(cs.paddingBottom)||0;SAFE.l=parseFloat(cs.paddingLeft)||0;SAFE.r=parseFloat(cs.paddingRight)||0}catch(e){}}
 function frame(){const t=clamp((1.15-W/H)/.6,0,1),land=W>=H;
@@ -635,7 +635,7 @@ function previewItem(c,cat,id){const x=c.getContext('2d'),w=c.width,h=c.height;x
  const R=cat?w*.25:w*.3;drawRacket(x,w/2,cat?h*.43:h*.4,R,lk,0,{t:0})}
 
 // ================= inicialização =================
-addEventListener('resize',resize);
+addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 function start(data){load();if(!hadLocal&&data&&data.coins!=null)merge(data);resize();SCR.menu();requestAnimationFrame(loop)}
 window.claude?.hot?.snapshot?.(()=>S);
 if(document.fonts&&document.fonts.load)document.fonts.load('400 20px Bungee').catch(()=>{});
